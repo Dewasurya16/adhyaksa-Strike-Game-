@@ -1,0 +1,281 @@
+---
+import { Image, getImage } from 'astro:assets';
+import '@fontsource/caladea/latin-700.css';
+import '@fontsource-variable/sofia-sans/wght.css';
+import '../gaya/utama.css';
+import { alamatSitus, pembuat, trailer, unduhan } from '../pengaturan.js';
+import { adhyaksa, baru, kasus, kontrolHp, kontrolPc, misi, permainan } from '../isi.js';
+import waktu from '../klip.json';
+
+const semua = import.meta.glob('../gambar/*.{jpg,png,webp}', { eager: true });
+const g = (nama) => ['jpg', 'png', 'webp'].map((x) => semua[`../gambar/${nama}.${x}`]).find(Boolean).default;
+const kartu = await getImage({ src: g('awal'), width: 1200, height: 630, format: 'jpg' });
+const poster = await getImage({ src: g('trailer'), width: 1600, format: 'webp' });
+const pendar = await getImage({ src: g('trailer'), width: 48, format: 'webp' });
+const ikon = await getImage({ src: g('ikon'), width: 64, height: 64, format: 'png' });
+const ikonBesar = await getImage({ src: g('ikon'), width: 180, height: 180, format: 'png' });
+const judul = 'ADHYAKSA: Justice Strikes, game aksi 3D untuk PC dan Android';
+const uraian = 'Delapan adhyaksa melawan jaringan korupsi. Bertarung, bongkar bukti, lalu tuntut mereka di ruang sidang. Unduh untuk Windows dan Android.';
+const TOMBOL = ['1', '2', '3', 'R'];
+// Tiap adhyaksa: warna, gambar diam posternya, gambar diam rekaman jurusnya, dan detik mulai setiap jurus di rekaman itu
+const panggung = Object.fromEntries(
+  await Promise.all(
+    adhyaksa.map(async (a) => {
+      const [diam, layar] = await Promise.all([`pentas-${a.id}`, `panggung-${a.id}`].map((n) => getImage({ src: g(n), width: 1280, format: 'webp', quality: 72 })));
+      return [a.id, { warna: a.warna, diam: diam.src, layar: layar.src, ...waktu[a.id] }];
+    }),
+  ),
+);
+const pertama = panggung[adhyaksa[0].id];
+---
+
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>{judul}</title>
+    <meta name="description" content={uraian} />
+    <meta name="theme-color" content="#120609" />
+    <link rel="icon" type="image/png" href={ikon.src} />
+    <link rel="apple-touch-icon" href={ikonBesar.src} />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="id_ID" />
+    <meta property="og:title" content={judul} />
+    <meta property="og:description" content={uraian} />
+    <meta property="og:image" content={alamatSitus ? new URL(kartu.src, alamatSitus).href : kartu.src} />
+    <meta name="twitter:card" content="summary_large_image" />
+  </head>
+  <body>
+    <a class="lompat" href="#isi">Langsung ke isi</a>
+
+    <header class="atas">
+      <a class="merek" href="#awal">
+        <Image src={g('i_lencana')} alt="" width={34} height={36} loading="eager" />
+        <span>Adhyaksa</span>
+      </a>
+      <nav aria-label="Bagian halaman">
+        <a href="#trailer">Trailer</a>
+        <a href="#tokoh">Tokoh</a>
+        <a href="#kasus">Kasus</a>
+        <a href="#kontrol">Cara main</a>
+      </nav>
+      <a class="tombol tombol--kecil" href="#unduh">Unduh</a>
+    </header>
+
+    <main id="isi">
+      <section class="awal" id="awal">
+        <div class="awal-latar">
+          <Image src={g('awal')} alt="Delapan adhyaksa berjalan berjajar di jalan kota saat hujan malam, menuju berkas merah yang tergeletak di aspal" widths={[720, 1280, 1920]} sizes="100vw" loading="eager" fetchpriority="high" quality={72} />
+          <video data-klip="awal" data-kecil muted loop playsinline preload="none" tabindex="-1" aria-hidden="true"></video>
+        </div>
+        <canvas class="bara" aria-hidden="true"></canvas>
+        <div class="awal-isi wadah">
+          <h1>
+            <span class="baca">Adhyaksa Justice Strikes</span>
+            <span class="huruf" aria-hidden="true">{[...'Adhyaksa'].map((h, i) => <i style={`--i:${i}`}>{h}</i>)}</span>
+            <small aria-hidden="true">Justice Strikes</small>
+          </h1>
+          <p>Delapan adhyaksa melawan jaringan korupsi. Bertarung, bongkar bukti, lalu tuntut mereka di ruang sidang.</p>
+          <div class="aksi">
+            <a class="tombol" data-untuk="pc" href={unduhan.pc.alamat}>Unduh untuk PC</a>
+            <a class="tombol" data-untuk="android" href={unduhan.android.alamat}>Unduh untuk Android</a>
+          </div>
+        </div>
+      </section>
+
+      <section class="trailer wadah" id="trailer">
+        <h2 class="muncul">Trailer</h2>
+        <div class="bioskop">
+          <img class="pendar" src={pendar.src} width="48" height="27" alt="" loading="lazy" />
+          <div class="layar">
+            <video id="video" preload="none" playsinline poster={poster.src} src={trailer.alamat}></video>
+            <button class="putar" type="button" id="putar">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z" fill="currentColor"></path></svg>
+              <span>Putar trailer <small>{trailer.lama}</small></span>
+            </button>
+          </div>
+        </div>
+        <ol class="babak" aria-label="Babak trailer">
+          {
+            trailer.babak.map((b, i) => (
+              <li class="muncul" style={`--i:${i}`}>
+                <button type="button" data-mulai={b.mulai}>
+                  <Image src={g(b.gambar)} alt="" widths={[240, 480]} sizes="(max-width: 700px) 44vw, 220px" />
+                  <span>{b.nama}</span>
+                </button>
+              </li>
+            ))
+          }
+        </ol>
+      </section>
+
+      <section class="tokoh" id="tokoh" data-panggung={JSON.stringify(panggung)} style={`--isian:${adhyaksa[0].warna[0]};--sorot:${adhyaksa[0].warna[1]}`}>
+        <div class="wadah pentas">
+          <h2 class="muncul">Delapan adhyaksa</h2>
+          <div class="pilih-orang" role="tablist" aria-label="Pilih adhyaksa">
+            {
+              adhyaksa.map((a, i) => (
+                <button type="button" role="tab" id={`tab-${a.id}`} aria-controls={`orang-${a.id}`} aria-selected={i === 0 ? 'true' : 'false'} tabindex={i === 0 ? 0 : -1} data-kelompok="orang" data-orang={a.id} style={`--isian:${a.warna[0]};--sorot:${a.warna[1]};--i:${i}`}>
+                  <Image src={g(`muka-${a.id}`)} alt="" width={176} height={176} />
+                  <span>{a.nama}</span>
+                </button>
+              ))
+            }
+          </div>
+          <div class="poster muncul">
+            <div class="kartu">
+              <div class="dunia" aria-hidden="true">
+                <img class="diam" src={pertama.diam} alt="" loading="lazy" />
+                <video class="lakon" data-bagian="putar" muted loop playsinline preload="none" tabindex="-1"></video>
+                <video class="lakon" data-bagian="masuk" muted playsinline preload="none" tabindex="-1"></video>
+                <div class="tabir"></div>
+                <div class="tirai"><i></i><i></i></div>
+              </div>
+              <canvas class="bara" aria-hidden="true"></canvas>
+              {
+                adhyaksa.map((a, i) => (
+                  <div class="orang" id={`orang-${a.id}`} role="tabpanel" aria-labelledby={`tab-${a.id}`} hidden={i > 0}>
+                    <h3>
+                      <span class="baca">{a.nama}</span>
+                      <span aria-hidden="true">{[...a.nama].map((h, j) => <i style={`--i:${j}`}>{h}</i>)}</span>
+                    </h3>
+                    <p class="peran">{a.peran}</p>
+                    <p>{a.cerita}</p>
+                  </div>
+                ))
+              }
+            </div>
+          </div>
+          <div class="tv muncul">
+            <video id="panggung" muted loop playsinline preload="none" poster={pertama.layar} tabindex="-1" aria-hidden="true"></video>
+            <div class="seru" aria-hidden="true"></div>
+          </div>
+          <div class="papan">
+            {
+              adhyaksa.map((a, i) => (
+                <ol class="jurus" id={`jurus-${a.id}`} aria-label={`Jurus ${a.nama}`} hidden={i > 0}>
+                  {a.jurus.map(([nama, ket], j) => (
+                    <li style={`--i:${j}`}>
+                      <button type="button" data-jurus={j}>
+                        <kbd>{TOMBOL[j]}</kbd>
+                        <strong>{nama}</strong>
+                        <span class="ket">{ket}</span>
+                      </button>
+                    </li>
+                  ))}
+                </ol>
+              ))
+            }
+          </div>
+        </div>
+      </section>
+
+      <section class="kasus" id="kasus">
+        <div class="wadah">
+          <h2 class="muncul">Tiga belas kasus</h2>
+          <p class="pengantar muncul">Lima kasus utama membawamu sampai ke dalangnya. Delapan misi khusus terbuka di sepanjang jalan.</p>
+          <ol class="utama">
+            {
+              kasus.map((k, i) => (
+                <li class="berkas muncul" style={`--i:${i < 2 ? i : i - 2}`}>
+                  <div class="foto">
+                    <Image src={g(k.gambar)} alt="" widths={[480, 800, 1200]} sizes={i < 2 ? '(max-width: 700px) 92vw, 570px' : '(max-width: 700px) 92vw, 370px'} />
+                    <span class="cap" aria-hidden="true">Dituntut</span>
+                  </div>
+                  <h3>{k.nama}</h3>
+                  <p>{k.cerita}</p>
+                  <p class="bos">Tersangka: {k.bos}</p>
+                </li>
+              ))
+            }
+          </ol>
+          <h3 class="sub">Misi khusus</h3>
+          <ul class="misi">
+            {
+              misi.map((m, i) => (
+                <li class="muncul" style={`--i:${i % 4}`}>
+                  <div class="foto">
+                    <Image src={g(m.gambar)} alt="" widths={[320, 560]} sizes="(max-width: 860px) 45vw, 270px" />
+                  </div>
+                  <h4>{m.nama}</h4>
+                  <p>{m.tema}</p>
+                </li>
+              ))
+            }
+          </ul>
+        </div>
+      </section>
+
+      <section class="permainan wadah">
+        <h2 class="muncul">Yang kamu lakukan</h2>
+        <ul>
+          {
+            permainan.map((a, i) => (
+              <li class="muncul" style={`--i:${i % 3}`}>
+                <div class="foto">
+                  <Image src={g(a.gambar)} alt="" widths={[480, 800]} sizes="(max-width: 520px) 92vw, (max-width: 860px) 46vw, 370px" />
+                  <video class:list={{ lebar: a.lebar }} data-klip={a.klip} muted loop playsinline preload="none" tabindex="-1" aria-hidden="true"></video>
+                </div>
+                <h3>{a.judul}</h3>
+                <p>{a.ket}</p>
+              </li>
+            ))
+          }
+        </ul>
+      </section>
+
+      <section class="kontrol wadah" id="kontrol">
+        <div class="kepala">
+          <h2>Cara main</h2>
+          <div class="pilih" role="tablist" aria-label="Pilih perangkat">
+            <button type="button" role="tab" id="tab-pc" aria-selected="true" aria-controls="kontrol-pc" data-kelompok="alat">PC</button>
+            <button type="button" role="tab" id="tab-hp" aria-selected="false" aria-controls="kontrol-hp" tabindex="-1" data-kelompok="alat">Android</button>
+          </div>
+        </div>
+        <div id="kontrol-pc" role="tabpanel" aria-labelledby="tab-pc">
+          <dl>{kontrolPc.map(([t, k, kode]) => <div data-tombol={kode}><dt>{t}</dt><dd>{k}</dd></div>)}</dl>
+          <p>Semua tombol bisa diganti di menu Pengaturan. Gamepad juga bisa dipakai, dan pemain kedua memakai tombol panah serta angka di sisi kanan.</p>
+        </div>
+        <div id="kontrol-hp" role="tabpanel" aria-labelledby="tab-hp" hidden>
+          <dl>{kontrolHp.map(([t, k]) => <div><dt>{t}</dt><dd>{k}</dd></div>)}</dl>
+          <p>HP yang kuat bisa menaikkan grafis di menu Pengaturan.</p>
+        </div>
+      </section>
+
+      <section class="unduh" id="unduh">
+        <canvas class="bara" aria-hidden="true"></canvas>
+        <div class="wadah">
+          <h2>Unduh</h2>
+          <div class="unduh-baris">
+            <article data-untuk="pc">
+              <h3>PC</h3>
+              <p>{unduhan.pc.syarat}, {unduhan.pc.ukuran}</p>
+              <a class="tombol" href={unduhan.pc.alamat}>Unduh untuk PC</a>
+              <p class="cara">Klik dua kali Adhyaksa.exe. Tidak perlu dipasang.</p>
+            </article>
+            <article data-untuk="android">
+              <h3>Android</h3>
+              <p>{unduhan.android.syarat}, {unduhan.android.ukuran}</p>
+              <a class="tombol" href={unduhan.android.alamat}>Unduh untuk Android</a>
+              <p class="cara">Buka file APK di HP, izinkan pemasangan dari sumber ini, lalu pilih Instal.</p>
+            </article>
+            <div class="baru">
+              <h3>Yang baru</h3>
+              <dl>{baru.map((b) => <div><dt>{b.nama}</dt><dd>{b.ket}</dd></div>)}</dl>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="wadah">
+      <p>Dibuat oleh <strong>{pembuat}</strong></p>
+      <p>Tokoh dan perkara dalam permainan ini rekaan.</p>
+    </footer>
+
+    <script>
+      import '../skrip/halaman.js';
+    </script>
+  </body>
+</html>

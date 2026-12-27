@@ -1,0 +1,12 @@
+# Hasil bangun dan paket (dibuat ulang dengan npm install / npm run build)
+node_modules/
+dist/
+.astro/
+
+# EXE dan APK: terlalu besar untuk GitHub, diunduh lewat itch.io
+public/unduh/
+
+# Rahasia dan catatan lokal
+.env
+.env.*
+*.log
