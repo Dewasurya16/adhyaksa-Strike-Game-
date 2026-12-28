@@ -117,8 +117,8 @@ export const permainan = [
 
 // Yang baru di versi ini
 export const baru = [
+  { nama: 'Delapan wajah baru', ket: 'Kedelapan adhyaksa tampil dengan wajah, rambut, dan seragam yang dibuat ulang dari awal.' },
   { nama: 'Sita aset', ket: 'Setiap kasus menyimpan peti aset. Segel petinya, lalu putusan sidang menentukan berapa yang pulih.' },
-  { nama: 'Perintah untuk rekan', ket: 'Panggil rekan sambil mundur supaya ia melindungimu, atau ke samping untuk mengepung.' },
   { nama: 'Tempat yang lebih hidup', ket: 'Warga menyelamatkan diri, lampu lalu lintas mengatur jalan, dan pertokoan bisa dimasuki.' },
   { nama: 'Gerak dan pukulan baru', ket: 'Langkah menapak, senjata dibawa dengan wajar, dan setiap pukulan terasa sampai.' },
 ];

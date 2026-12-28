@@ -10,10 +10,10 @@ Repo ini berisi **kode web resmi** permainannya, dibuat dengan [Astro](https://a
 
 | Perangkat | Syarat | Ukuran | Unduhan |
 |---|---|---|---|
-| PC | Windows 64-bit | 463 MB | [itch.io: PC](https://dewasurya16.itch.io/jaksa-pemberani) |
-| Android | Android 7 ke atas, 64-bit | 280 MB | [itch.io: Android](https://dewasurya16.itch.io/jakdro) |
+| PC | Windows 64-bit | 326 MB | [itch.io: PC](https://dewasurya16.itch.io/jaksa-pemberani) |
+| Android | Android 7 ke atas, 64-bit | 348 MB | [itch.io: Android](https://dewasurya16.itch.io/jakdro) |
 
-- **PC:** klik dua kali `Adhyaksa.exe`. Tidak perlu dipasang.
+- **PC:** ekstrak file ZIP, lalu klik dua kali `Adhyaksa.exe`. Tidak perlu dipasang.
 - **Android:** buka file APK di HP, izinkan pemasangan dari sumber ini, lalu pilih Instal.
 
 Trailer (1 menit 56 detik) ada di [`public/trailer/adhyaksa.mp4`](public/trailer/adhyaksa.mp4).

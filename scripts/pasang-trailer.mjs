@@ -17,7 +17,7 @@ const ringan = join(asal, 'Adhyaksa_Trailer_720p.mp4');
 const keKlip = join(web, 'public', 'klip');
 const keGambar = join(web, 'src', 'gambar');
 
-// nama: [mulai, lama, detik gambar diam]. "sita" dan "markas" tidak ada di film ini, jadi klipnya tidak disentuh.
+// nama: [mulai, lama, detik gambar diam]. "sita" dan "markas" tidak ada di film ini; keduanya dibuat oleh scripts/potong-klip.mjs.
 const KLIP = {
   tarung: [55.45, 4.6, 56.0],
   bukti: [38.4, 2.35, 40.1],
@@ -27,7 +27,8 @@ const KLIP = {
 // Latar pembuka halaman: delapan adhyaksa berjajar, lalu wajah Feggy
 const AWAL = { potongan: '27.1-29.7,32.4-33.93', diam: 29.4 };
 const BABAK = [11.4, 46.4, 64.5, 81.5, 97.6]; // urutannya sama dengan src/pengaturan.js
-const SAMPUL = 33.7;
+const SAMPUL = 33;
+const KERETA = 65.0; // gambar kasus "Kereta Malam"
 
 const ps = (skrip, ...isi) => execFileSync('powershell', ['-NoProfile', '-ExecutionPolicy', 'Bypass', '-File', skrip, ...isi].map(String), { stdio: ['ignore', 'pipe', 'inherit'] });
 
@@ -39,13 +40,14 @@ console.log('trailer terpasang');
 
 // Gambar diam. Garis hitam atas-bawah dibuang.
 const wadah = await mkdtemp(join(tmpdir(), 'adhyaksa-'));
-const detik = [AWAL.diam, ...Object.values(KLIP).map((k) => k[2]), ...BABAK, SAMPUL];
+const detik = [AWAL.diam, ...Object.values(KLIP).map((k) => k[2]), ...BABAK, SAMPUL, KERETA];
 ps(join(web, 'scripts', 'ambil-bingkai.ps1'), '-In', film, '-Ke', wadah, '-Detik', detik.map((d) => d.toFixed(2)).join(','));
 const simpan = (d, nama, kiri = 0, lebar = 1920) => sharp(join(wadah, d.toFixed(2) + '.png')).extract({ left: kiri, top: 140, width: lebar, height: 800 }).jpeg({ quality: 90, chromaSubsampling: '4:4:4' }).toFile(join(keGambar, nama + '.jpg'));
 await simpan(AWAL.diam, 'awal');
 for (const [nama, [, , d]] of Object.entries(KLIP)) await simpan(d, 'main-' + nama);
 for (const [i, d] of BABAK.entries()) await simpan(d, 'babak-' + (i + 1));
-await simpan(SAMPUL, 'trailer', 249, 1422);
+await simpan(SAMPUL, 'trailer', 140, 1422);
+await simpan(KERETA, 'level-kereta', 330, 1422);
 await rm(wadah, { recursive: true, force: true });
 console.log('gambar selesai');
 

@@ -10,7 +10,7 @@ Klik dua kali salah satu file ini:
 |---|---|
 | `LIHAT-WEB.bat` | Membuka web di browser |
 | `EDIT-WEB.bat` | Sama, tetapi langsung berubah setiap kali file disimpan |
-| `BANGUN-WEB.bat` | Mengambil EXE dan APK terbaru dari folder `hasil/8.5`, lalu membuat folder `dist` yang siap diunggah |
+| `BANGUN-WEB.bat` | Mengambil EXE dan APK terbaru dari folder `hasil/13.0`, lalu membuat folder `dist` yang siap diunggah |
 
 ## Mengubah isi
 
@@ -44,11 +44,11 @@ Taruh web di alamat utama (`contoh.com`), bukan di subfolder (`contoh.com/adhyak
 
 ## Kalau permainannya diperbarui
 
-1. Ekspor EXE dan APK dari Godot ke folder `hasil/8.5` (kalau folder versinya berganti, ubah di `scripts/pasang-game.mjs`).
+1. Ekspor EXE dan APK dari Godot ke folder `hasil/13.0` (kalau folder versinya berganti, ubah di `scripts/pasang-game.mjs`).
 2. Klik dua kali `BANGUN-WEB.bat`.
 3. Sesuaikan ukuran file di `src/pengaturan.js`.
 
-Gambar halaman diambil dari lima tempat:
+Gambar halaman diambil dari enam tempat:
 
 - **Trailer.** Sesudah trailer direkam ulang (`game/tools/rekam_trailer.ps1`), jalankan `node scripts/pasang-trailer.mjs`.
   Videonya diambil dari `hasil/Trailer`, lalu gambar sampul, gambar babak, dan klip pendek dari film itu ikut dibuat ulang.
@@ -69,6 +69,7 @@ node scripts/potong-klip.mjs "D:/klip.avi" "D:/klip.log"
 ```
 
   Tambahkan `--siapa=putri,sinar` di kedua perintah untuk mengulang sebagian tokoh saja.
+- **Menyita aset dan markas** (`sita.mp4`, `markas.mp4`, `main-sita.jpg`, `main-markas.jpg`). Sama seperti di atas, dengan `--bagian=sita,markas`.
 - **Wajah tokoh** di barisan pilihan (`muka-*.webp`, latarnya bening):
 
 ```
