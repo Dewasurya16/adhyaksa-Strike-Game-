@@ -10,7 +10,7 @@ Klik dua kali salah satu file ini:
 |---|---|
 | `LIHAT-WEB.bat` | Membuka web di browser |
 | `EDIT-WEB.bat` | Sama, tetapi langsung berubah setiap kali file disimpan |
-| `BANGUN-WEB.bat` | Mengambil EXE dan APK terbaru dari folder `hasil/13.0`, lalu membuat folder `dist` yang siap diunggah |
+| `BANGUN-WEB.bat` | Mengambil EXE dan APK terbaru dari folder `hasil/14.1`, lalu membuat folder `dist` yang siap diunggah |
 
 ## Mengubah isi
 
@@ -44,7 +44,7 @@ Taruh web di alamat utama (`contoh.com`), bukan di subfolder (`contoh.com/adhyak
 
 ## Kalau permainannya diperbarui
 
-1. Ekspor EXE dan APK dari Godot ke folder `hasil/13.0` (kalau folder versinya berganti, ubah di `scripts/pasang-game.mjs`).
+1. Ekspor EXE dan APK dari Godot ke folder `hasil/14.1` (kalau folder versinya berganti, ubah di `scripts/pasang-game.mjs`).
 2. Klik dua kali `BANGUN-WEB.bat`.
 3. Sesuaikan ukuran file di `src/pengaturan.js`.
 

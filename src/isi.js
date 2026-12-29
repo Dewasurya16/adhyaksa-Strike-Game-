@@ -118,9 +118,9 @@ export const permainan = [
 // Yang baru di versi ini
 export const baru = [
   { nama: 'Delapan wajah baru', ket: 'Kedelapan adhyaksa tampil dengan wajah, rambut, dan seragam yang dibuat ulang dari awal.' },
-  { nama: 'Sita aset', ket: 'Setiap kasus menyimpan peti aset. Segel petinya, lalu putusan sidang menentukan berapa yang pulih.' },
-  { nama: 'Tempat yang lebih hidup', ket: 'Warga menyelamatkan diri, lampu lalu lintas mengatur jalan, dan pertokoan bisa dimasuki.' },
-  { nama: 'Gerak dan pukulan baru', ket: 'Langkah menapak, senjata dibawa dengan wajar, dan setiap pukulan terasa sampai.' },
+  { nama: 'Tempat yang lebih hidup', ket: 'Hujan datang lalu reda, angin menggoyang pohon, dan guru, siswa, serta satpam bisa diajak bicara.' },
+  { nama: 'Gerak dan pukulan baru', ket: 'Badan condong saat menikung, lawan terdorong sesuai arah pukulan, dan kamera mendekat saat duel.' },
+  { nama: 'Lebih ringan di Android', ket: 'Efek dan musuh disiapkan lebih dulu di layar memuat, supaya pertarungan tidak tersendat di tengah jalan.' },
 ];
 // Unsur ketiga: kode tombol keyboard, supaya barisnya menyala saat ditekan di halaman
 export const kontrolPc = [

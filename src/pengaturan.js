@@ -13,12 +13,12 @@ export const alamatSitus = '';
 export const unduhan = {
   pc: {
     alamat: 'https://dewasurya16.itch.io/jaksa-pemberani',
-    ukuran: '326 MB',
+    ukuran: '327 MB',
     syarat: 'Windows 64-bit',
   },
   android: {
     alamat: 'https://dewasurya16.itch.io/jakdro',
-    ukuran: '348 MB',
+    ukuran: '349 MB',
     syarat: 'Android 7 ke atas, 64-bit',
   },
 };

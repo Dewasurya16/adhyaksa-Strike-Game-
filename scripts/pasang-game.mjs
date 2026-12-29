@@ -5,7 +5,7 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const web = dirname(dirname(fileURLToPath(import.meta.url)));
-const hasil = join(dirname(web), 'hasil', '13.0');
+const hasil = join(dirname(web), 'hasil', '14.1');
 await mkdir(join(web, 'public', 'unduh'), { recursive: true });
 for (const [dari, ke] of [
   [join('PC', 'Adhyaksa.exe'), join('unduh', 'Adhyaksa.exe')],
